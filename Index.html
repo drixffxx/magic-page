@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magic Question</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:sans-serif;
+}
+
+body{
+    min-height:100vh;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    animation:bgChange 8s infinite alternate;
+}
+
+/* Background animation */
+@keyframes bgChange{
+    0%{ background:#ffb6e6; }
+    25%{ background:#ff8fd8; }
+    50%{ background:#ffc0cb; }
+    75%{ background:#ff9ac9; }
+    100%{ background:#ff6ec7; }
+}
+
+/* Remove blue tap highlight */
+button{
+    -webkit-tap-highlight-color: transparent;
+    outline:none;
+}
+button:focus,
+button:active{
+    outline:none;
+}
+
+/* Falling emoji */
+.fall{
+    position:fixed;
+    top:-10vh;
+    pointer-events:none;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-10vh);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(110vh);
+        opacity:1;
+    }
+}
+
+.container{
+    text-align:center;
+    width:100%;
+    padding:20px;
+    z-index:10;
+}
+
+img{
+    width:90%;
+    max-width:320px;
+    border-radius:20px;
+    margin-bottom:25px;
+}
+
+.question{
+    font-size:32px;
+    font-weight:bold;
+    margin-bottom:30px;
+    color:white;
+    text-shadow:0 0 10px black;
+}
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+#yes{
+    background:#00ff87;
+    border:none;
+    padding:18px 45px;
+    font-size:22px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+#no{
+    background:#ff4d4d;
+    color:white;
+    border:none;
+    padding:14px 25px;
+    font-size:15px;
+    border-radius:20px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="myphoto.jpeg" alt="photo">
+
+    <div class="question" id="questionText">
+        are u pig sungur bunu? 👻
+    </div>
+
+    <div class="buttons" id="buttonGroup">
+        <button id="yes">YES 💚</button>
+        <button id="no">no</button>
+    </div>
+
+</div>
+
+<script>
+
+let yesBtn = document.getElementById("yes");
+let noBtn = document.getElementById("no");
+let questionText = document.getElementById("questionText");
+let buttonGroup = document.getElementById("buttonGroup");
+
+let size = 1;
+let clickCount = 0;
+
+let messages = [
+    "no",
+    "this is illegal 👻",
+    "im not sungur 👻",
+    "no please I beg u 👻",
+    "im too cute 👻"
+];
+
+/* NO button */
+noBtn.addEventListener("click", function(){
+
+    clickCount++;
+    if(clickCount < messages.length){
+        noBtn.innerText = messages[clickCount];
+    }
+
+    size += 0.2;
+    yesBtn.style.transform = "scale(" + size + ")";
+
+    noBtn.style.position = "absolute";
+    noBtn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+    noBtn.style.left = Math.random() * (window.innerWidth - 150) + "px";
+});
+
+/* YES button */
+yesBtn.addEventListener("click", function(){
+    questionText.innerHTML = "Hahaha sungur bunu na risau 😼🤣";
+    buttonGroup.style.display = "none";
+});
+
+/* NONSTOP falling 👻 */
+function createEmoji(){
+    let emoji = document.createElement("div");
+    emoji.classList.add("fall");
+    emoji.innerText = "👻";
+
+    emoji.style.left = Math.random()*100 + "vw";
+    emoji.style.fontSize = (20 + Math.random()*35) + "px";
+    emoji.style.animationDuration = (3 + Math.random()*4) + "s";
+
+    document.body.appendChild(emoji);
+
+    setTimeout(()=>{
+        emoji.remove();
+    },7000);
+}
+
+setInterval(createEmoji,150);
+
+</script>
+
+</body>
+</html>
